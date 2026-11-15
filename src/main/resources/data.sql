@@ -4,7 +4,7 @@
 insert into user_account (email, display_name, role, created_at) values
     ('s026169@student.wroclaw.merito.pl',   'Maciej',   'ADMIN',    current_timestamp),
     ('wrx82208@student.wroclaw.merito.pl',  'Olaf',  'USER',    current_timestamp),
-    ('dummy@student.wroclaw.merito.pl',       'Dummy', 'USER', current_timestamp);
+    ('d123456@student.wroclaw.merito.pl',       'Dummy', 'USER', current_timestamp);
 
 -- LAB 01: Wasze konta (zmieńcie na swoje dane, rola USER)
 -- insert into user_account (email, display_name, role, created_at) values
