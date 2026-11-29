@@ -1,6 +1,8 @@
 package pl.wsb.frontpro.reservation.entity;
 
 import jakarta.persistence.*;
+import pl.wsb.frontpro.account.domain.UserAccount;
+import pl.wsb.frontpro.guest.entity.Guest;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -33,17 +35,28 @@ public class Reservation {
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "guest_id", nullable = false)
+    private Guest guest;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_account_id", nullable = false)
+    private UserAccount createdBy;
+
     protected Reservation() {
     }
 
     public Reservation(LocalDate checkIn, LocalDate checkOut, Integer guestsCount,
-                       BigDecimal totalPrice, ReservationStatus status, LocalDateTime createdAt) {
+                       BigDecimal totalPrice, ReservationStatus status, LocalDateTime createdAt,
+                       Guest guest, UserAccount createdBy) {
         this.checkIn = checkIn;
         this.checkOut = checkOut;
         this.guestsCount = guestsCount;
         this.totalPrice = totalPrice;
         this.status = status;
         this.createdAt = createdAt;
+        this.guest = guest;
+        this.createdBy = createdBy;
     }
 
     public Long getId() {
@@ -72,5 +85,13 @@ public class Reservation {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public Guest getGuest() {
+        return guest;
+    }
+
+    public UserAccount getCreatedBy() {
+        return createdBy;
     }
 }
