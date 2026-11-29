@@ -35,11 +35,11 @@ insert into reservation_room (reservation_id, room_id, price_per_night, guests_c
     (4, 1, 250.00, 2);
 
 -- ===== LAB 03 · hotel_service =====
-insert into hotel_service (name, description, price) values
-    ('Śniadanie', 'Śniadanie w formie bufetu', 45.00),
-    ('Parking', 'Miejsce parkingowe na dobę', 30.00),
-    ('Spa', 'Wejście do strefy spa', 80.00),
-    ('Transfer z lotniska', 'Przejazd z lotniska do hotelu', 120.00);
+insert into hotel_service (name, description, price, user_account_id) values
+    ('Śniadanie', 'Śniadanie w formie bufetu', 45.00, 1),
+    ('Parking', 'Miejsce parkingowe na dobę', 30.00, 1),
+    ('Spa', 'Wejście do strefy spa', 80.00, 2),
+    ('Transfer z lotniska', 'Przejazd z lotniska do hotelu', 120.00, 1);
 
 -- ===== LAB 03 · reservation_hotel_service =====
 insert into reservation_hotel_service (reservation_id, hotel_service_id, quantity, note) values

@@ -1,6 +1,7 @@
 package pl.wsb.frontpro.reservation.entity;
 
 import jakarta.persistence.*;
+import pl.wsb.frontpro.account.domain.UserAccount;
 
 import java.math.BigDecimal;
 
@@ -21,13 +22,18 @@ public class HotelService {
     @Column(name = "price", nullable = false)
     private BigDecimal price;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_account_id", nullable = false)
+    private UserAccount createdBy;
+
     protected HotelService() {
     }
 
-    public HotelService(String name, String description, BigDecimal price) {
+    public HotelService(String name, String description, BigDecimal price, UserAccount createdBy) {
         this.name = name;
         this.description = description;
         this.price = price;
+        this.createdBy = createdBy;
     }
 
     public Long getId() {
@@ -44,5 +50,9 @@ public class HotelService {
 
     public BigDecimal getPrice() {
         return price;
+    }
+
+    public UserAccount getCreatedBy() {
+        return createdBy;
     }
 }

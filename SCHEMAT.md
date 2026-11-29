@@ -2,12 +2,12 @@
 
 Plik generują reguły projektu (panel Maven → Lifecycle → verify). Nie edytujcie go ręcznie.
 
-Tabele: 8 · kolumny: 50 · relacje: 6 × @ManyToOne, 1 × @OneToMany, 1 × @OneToOne, 0 × @ManyToMany
+Tabele: 8 · kolumny: 50 · relacje: 7 × @ManyToOne, 1 × @OneToMany, 1 × @OneToOne, 0 × @ManyToMany
 
 | Tabela | Encja | Kolumny | Klucze obce |
 |---|---|---|---|
 | guest | Guest | 9 | — |
-| hotel_service | HotelService | 5 | — |
+| hotel_service | HotelService | 5 | user_account_id |
 | invoice | Invoice | 6 | reservation_id |
 | reservation | Reservation | 9 | guest_id, user_account_id |
 | reservation_hotel_service | ReservationHotelService | 5 | hotel_service_id, reservation_id |
@@ -30,16 +30,16 @@ erDiagram
     }
     hotel_service {
         Long id PK
-        Boolean active
         String description
         String name
         BigDecimal price
+        Long user_account_id FK
     }
     invoice {
         Long id PK
-        BigDecimal gross_amount
+        BigDecimal gross
         LocalDate issued_at
-        BigDecimal net_amount
+        BigDecimal net
         String number
         Long reservation_id FK
     }
@@ -89,5 +89,6 @@ erDiagram
     reservation ||--o{ reservation_room : "reservation_id"
     reservation ||--o| invoice : "reservation_id"
     room ||--o{ reservation_room : "room_id"
+    user_account ||--o{ hotel_service : "user_account_id"
     user_account ||--o{ reservation : "user_account_id"
 ```
