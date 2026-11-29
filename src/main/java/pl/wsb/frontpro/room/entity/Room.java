@@ -1,8 +1,11 @@
 package pl.wsb.frontpro.room.entity;
 
 import jakarta.persistence.*;
+import pl.wsb.frontpro.reservation.entity.ReservationRoom;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "room")
@@ -27,6 +30,9 @@ public class Room {
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 20)
     private RoomStatus status;
+
+    @OneToMany(mappedBy = "room")
+    private List<ReservationRoom> reservationRooms = new ArrayList<>();
 
     protected Room() {
     }
@@ -61,5 +67,9 @@ public class Room {
 
     public RoomStatus getStatus() {
         return status;
+    }
+
+    public List<ReservationRoom> getReservationRooms() {
+        return reservationRooms;
     }
 }
