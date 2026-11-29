@@ -7,5 +7,5 @@ import java.util.List;
 
 public interface ReservationRepository extends JpaRepository<Reservation, Long> {
 
-    List<Reservation> findByGuest_LastName(String lastName);
+    List<Reservation> findByGuest_LastNameOrderByCheckInDesc(String lastName);
 }
